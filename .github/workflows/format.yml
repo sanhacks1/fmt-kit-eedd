@@ -1,0 +1,12 @@
+name: format
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: sanhacks3/fmt-action-eedd@main
